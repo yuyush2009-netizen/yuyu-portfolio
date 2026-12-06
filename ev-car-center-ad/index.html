@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV Car Center — Reel 56s (9:16)</title>
+<style>
+@font-face{font-family:Lalezar;font-weight:400;src:url(assets/fonts/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Lalezar;font-weight:400;src:url(assets/fonts/lalezar-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Alexandria;font-weight:500;src:url(assets/fonts/alexandria-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;font-weight:700;src:url(assets/fonts/alexandria-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;font-weight:800;src:url(assets/fonts/alexandria-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;font-weight:700;src:url(assets/fonts/alexandria-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Alexandria;font-weight:800;src:url(assets/fonts/alexandria-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Montserrat;font-weight:800;src:url(assets/fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:900;src:url(assets/fonts/montserrat-latin-900-normal.woff2) format('woff2')}
+html,body{margin:0;background:#01030c;color:#cfd8ff;font:14px system-ui,sans-serif;height:100%}
+#wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px}
+#stage{height:calc(100vh - 70px);aspect-ratio:9/16;background:#000;box-shadow:0 0 40px #0a2a9c55}
+#ui{display:flex;gap:10px;align-items:center;width:min(90vw,520px)}
+#ui input{flex:1} button{background:#86ea2f;color:#031;border:0;border-radius:6px;padding:6px 14px;font-weight:700;cursor:pointer}
+#tc{font-variant-numeric:tabular-nums;min-width:90px;text-align:right}
+body.render #ui{display:none} body.render #stage{height:auto;width:auto;box-shadow:none}
+body.render #wrap{display:block}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="stage"></canvas>
+  <div id="ui"><button id="play">▶︎</button><input id="scrub" type="range" min="0" max="56" step="0.0333" value="0"><span id="tc">00:00.00</span><label><input id="snd" type="checkbox" checked> SFX</label></div>
+</div>
+<audio id="sfx" src="audio/ev_sfx_stereo48k.wav" preload="auto"></audio>
+<script type="module" src="ad.js"></script>
+<script type="module">
+const qs = new URLSearchParams(location.search);
+if (qs.has('render')) document.body.classList.add('render');
+else document.addEventListener('ad-ready', () => {
+  const { render, DURATION } = window.AD;
+  const btn = document.getElementById('play'), sc = document.getElementById('scrub'), tc = document.getElementById('tc'), au = document.getElementById('sfx'), snd = document.getElementById('snd');
+  let playing = false, t0 = 0, base = 0, cur = 0, busy = false;
+  const fmt = (t) => `${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(2).padStart(5, '0')}`;
+  const show = (t) => { cur = t; sc.value = t; tc.textContent = fmt(t); if (!busy) { busy = true; requestAnimationFrame(() => { render(cur); busy = false; }); } };
+  function tick() { if (!playing) return; let t = base + (performance.now() - t0) / 1000; if (t >= DURATION) { t = DURATION - 0.001; playing = false; btn.textContent = '▶︎'; au.pause(); } show(t); requestAnimationFrame(tick); }
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? '❚❚' : '▶︎'; if (playing) { if (cur >= DURATION - 0.05) cur = 0; base = cur; t0 = performance.now(); au.currentTime = cur; if (snd.checked) au.play().catch(() => {}); tick(); } else au.pause(); };
+  sc.oninput = () => { playing = false; btn.textContent = '▶︎'; au.pause(); show(+sc.value); };
+  snd.onchange = () => { if (!snd.checked) au.pause(); else if (playing) { au.currentTime = cur; au.play().catch(() => {}); } };
+});
+</script>
+</body>
+</html>

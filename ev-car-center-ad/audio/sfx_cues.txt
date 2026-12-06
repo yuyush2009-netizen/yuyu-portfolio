@@ -1,0 +1,33 @@
+EV Car Center reel — sound-design cue list (time in seconds)
+  0.00  bearing spin (fast) → slowing after tick
+  0.00  room tone bed
+  1.20  METAL TICK (headline in)
+  1.55  lime glint shimmer
+  5.95  pull-back air
+  6.90  bearing slides forward on the shaft
+  9.55  short bearing spin (focus lands)
+ 11.20  bearing settles (soft tick)
+ 13.20  pull-back into match cut
+ 15.00  MATCH CUT thump (housing → workshop)
+ 15.00  workshop ambience
+ 16.40  distant workshop clink
+ 18.90  distant workshop clink
+ 21.20  distant workshop clink
+ 22.35  light streak whoosh
+ 23.00  battery low drone
+ 23.05  power-up sweep
+ 23.40  scan shimmer
+ 26.14  battery pulse (row z=6.4)
+ 27.03  battery pulse (row z=3.2)
+ 27.60  battery pulse (row z=0.0)
+ 28.18  battery pulse (row z=-3.2)
+ 29.06  battery pulse (row z=-6.4)
+ 32.90  cut whoosh → car reveal
+ 33.20  slow pull-back air
+ 41.35  light streak whoosh
+ 42.00  cut thump
+ 42.00  workshop ambience (light)
+ 48.30  whoosh to end card
+ 49.00  lime arc sweep
+ 50.35  logo resolve bloom
+ 51.00  SOFT METALLIC CLICK (end card locks)
